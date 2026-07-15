@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*credentials*
+*secret*
+
+# Model artifacts and deployment bundles
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.tar
+
+# Data, caches, and generated outputs
+data/
+fivek_data/
+.hf_cache/
+uploads/
+outputs/
+
+# Curated public-release exclusions
+notebooks/
+user_study/
+scripts/
+training/*.sh
+training/*_cluster.py
+paper/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.brf
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+.ipynb_checkpoints/

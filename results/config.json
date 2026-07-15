@@ -1,0 +1,20 @@
+{
+  "dataset": "MIT-Adobe FiveK",
+  "input_dir": "<path-to-fivek-inputs>",
+  "target_dir": "<path-to-fivek-expert-c-targets>",
+  "output_dir": "<path-to-checkpoints>",
+  "lut_dim": 33,
+  "lut_dim_low": 17,
+  "epochs": 100,
+  "batch_size": 8,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "crop_size": 480,
+  "num_workers": 4,
+  "w_smooth": 1.0,
+  "w_mono": 0.5,
+  "w_hist": 3.0,
+  "amp": true,
+  "seed": 42,
+  "resume": null
+}

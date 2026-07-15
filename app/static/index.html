@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Analog</title>
+<style>
+  :root {
+    --bg: #111; --bg2: #1a1a1a; --bg3: #222; --border: #333;
+    --text: #e0e0e0; --text2: #999; --accent: #d4a047; --accent2: #b8862d;
+    --radius: 8px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+  header { text-align: center; padding: 2rem 1rem 1rem; border-bottom: 1px solid var(--border); }
+  header h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: 0.02em; }
+  header h1 span { color: var(--accent); }
+  header p { color: var(--text2); font-size: 0.85rem; margin-top: 0.3rem; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem; }
+
+  /* Upload zone */
+  .upload-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+  .upload-box { background: var(--bg2); border: 2px dashed var(--border); border-radius: var(--radius); padding: 1.5rem; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; position: relative; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .upload-box:hover, .upload-box.dragover { border-color: var(--accent); background: #1d1a14; }
+  .upload-box.has-image { border-style: solid; padding: 0.5rem; }
+  .upload-box label { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; display: block; }
+  .upload-box .hint { color: var(--text2); font-size: 0.78rem; }
+  .upload-box img { max-width: 100%; max-height: 280px; border-radius: 4px; object-fit: contain; }
+  .upload-box input[type="file"] { display: none; }
+
+  /* Controls */
+  .controls { display: flex; gap: 1.2rem; align-items: flex-end; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .control-group { flex: 1; min-width: 150px; }
+  .control-group label { display: block; font-size: 0.75rem; color: var(--text2); margin-bottom: 0.25rem; }
+  .control-group .slider-row { display: flex; align-items: center; gap: 0.4rem; }
+  .control-group input[type="range"] { flex: 1; accent-color: var(--accent); height: 4px; }
+  .control-group .val { font-size: 0.8rem; font-variant-numeric: tabular-nums; width: 2.5em; text-align: right; color: var(--accent); }
+
+  .btn { background: var(--accent); color: #111; border: none; padding: 0.65rem 1.8rem; border-radius: var(--radius); font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: background 0.2s; letter-spacing: 0.01em; white-space: nowrap; }
+  .btn:hover { background: var(--accent2); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid #333; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 5px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #status { font-size: 0.8rem; color: var(--text2); margin-left: 0.8rem; }
+
+  /* Results */
+  .results { display: none; margin-top: 2rem; }
+  .results.visible { display: block; }
+  .results h2 { font-size: 1rem; margin-bottom: 0.8rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; color: var(--text2); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+
+  .result-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; margin-bottom: 1.5rem; }
+  .result-card { background: var(--bg2); border-radius: var(--radius); overflow: hidden; }
+  .result-card img { width: 100%; display: block; }
+  .result-card .card-label { padding: 0.4rem 0.6rem; font-size: 0.75rem; color: var(--text2); }
+
+  .pipeline-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6rem; margin-bottom: 1.5rem; }
+
+  .downloads { display: flex; gap: 0.8rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .dl-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 1rem; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); font-size: 0.8rem; text-decoration: none; cursor: pointer; transition: border-color 0.2s; }
+  .dl-btn:hover { border-color: var(--accent); }
+  .dl-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+  .params-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-bottom: 1rem; }
+  .params-table th, .params-table td { padding: 0.35rem 0.7rem; text-align: left; border-bottom: 1px solid var(--border); }
+  .params-table th { color: var(--text2); font-weight: 500; width: 40%; }
+  .params-table td { font-variant-numeric: tabular-nums; }
+
+  .size-badge { display: inline-block; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 0.15rem 0.5rem; font-size: 0.72rem; color: var(--accent); margin-left: 0.5rem; font-variant-numeric: tabular-nums; }
+
+  footer { text-align: center; padding: 2rem 1rem; color: var(--text2); font-size: 0.72rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+
+  @media (max-width: 700px) {
+    .upload-row, .result-grid { grid-template-columns: 1fr; }
+    .pipeline-grid { grid-template-columns: 1fr 1fr; }
+    .controls { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Deep <span>Analog</span></h1>
+  <p>Open-set film look transfer &mdash; upload a reference scan and a target photo</p>
+</header>
+
+<div class="container">
+
+  <div class="upload-row">
+    <div class="upload-box" id="refBox" onclick="document.getElementById('refInput').click()">
+      <label>Reference (Film Scan)</label>
+      <p class="hint">Drop image or click to upload</p>
+      <input type="file" id="refInput" accept="image/*,.raf,.cr2,.cr3,.nef,.arw,.dng,.orf,.rw2,.pef,.srw,.heif,.heic,.hif,.avif">
+    </div>
+    <div class="upload-box" id="tgtBox" onclick="document.getElementById('tgtInput').click()">
+      <label>Target (New Photo)</label>
+      <p class="hint">Drop image or click — supports JPEG, PNG, RAW, HEIF</p>
+      <input type="file" id="tgtInput" accept="image/*,.raf,.cr2,.cr3,.nef,.arw,.dng,.orf,.rw2,.pef,.srw,.heif,.heic,.hif,.avif">
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label>Tone Curve Strength</label>
+      <div class="slider-row">
+        <input type="range" id="toneSlider" min="0" max="1" step="0.05" value="0.7">
+        <span class="val" id="toneVal">0.7</span>
+      </div>
+    </div>
+    <div class="control-group">
+      <label>Film Tone (shadows/highlights)</label>
+      <div class="slider-row">
+        <input type="range" id="filmSlider" min="0" max="1" step="0.05" value="0.7">
+        <span class="val" id="filmVal">0.7</span>
+      </div>
+    </div>
+    <div class="control-group">
+      <label>Grain Multiplier</label>
+      <div class="slider-row">
+        <input type="range" id="grainSlider" min="0" max="3" step="0.1" value="1.0">
+        <span class="val" id="grainVal">1.0</span>
+      </div>
+    </div>
+    <button class="btn" id="processBtn" disabled>Process</button>
+    <span id="status"></span>
+  </div>
+
+  <div class="results" id="results">
+
+    <h2>Result <span class="size-badge" id="sizeBadge"></span></h2>
+    <div class="result-grid">
+      <div class="result-card">
+        <img id="imgRef" alt="Reference">
+        <div class="card-label">Reference</div>
+      </div>
+      <div class="result-card">
+        <img id="imgOrig" alt="Original">
+        <div class="card-label">Original</div>
+      </div>
+      <div class="result-card">
+        <img id="imgFinal" alt="Film Look">
+        <div class="card-label">Film Look (Final)</div>
+      </div>
+    </div>
+
+    <h2>Pipeline</h2>
+    <div class="pipeline-grid">
+      <div class="result-card">
+        <img id="imgGraded" alt="StyleLUT">
+        <div class="card-label">1. StyleLUT Color</div>
+      </div>
+      <div class="result-card">
+        <img id="imgTone" alt="Tone Curve">
+        <div class="card-label">2. + Tone Curve</div>
+      </div>
+      <div class="result-card">
+        <img id="imgFilm" alt="Film Tone">
+        <div class="card-label">3. + Film Tone</div>
+      </div>
+      <div class="result-card">
+        <img id="imgFinal2" alt="Final">
+        <div class="card-label">4. + Grain + Halation</div>
+      </div>
+    </div>
+
+    <h2>Downloads</h2>
+    <div class="downloads">
+      <a class="dl-btn" id="dlFinal">
+        <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 4h14v-2H5v2z"/></svg>
+        Final Image (.jpg)
+      </a>
+      <a class="dl-btn" id="dlLut">
+        <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 4h14v-2H5v2z"/></svg>
+        3D LUT (.cube)
+      </a>
+    </div>
+
+    <h2>Extracted Parameters</h2>
+    <table class="params-table" id="paramsTable">
+      <tbody></tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  Deep Analog &mdash; Transformer-Guided Generation of Aesthetic Presets &middot; MSCS Capstone
+</footer>
+
+<script>
+let refFile = null, tgtFile = null;
+
+function setupUpload(boxId, inputId, setter) {
+  const box = document.getElementById(boxId);
+  const input = document.getElementById(inputId);
+  input.addEventListener('change', () => { if (input.files[0]) handleFile(box, input.files[0], setter); });
+  box.addEventListener('dragover', e => { e.preventDefault(); box.classList.add('dragover'); });
+  box.addEventListener('dragleave', () => box.classList.remove('dragover'));
+  box.addEventListener('drop', e => {
+    e.preventDefault(); box.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) handleFile(box, e.dataTransfer.files[0], setter);
+  });
+}
+
+const RAW_EXTS = ['raf','cr2','cr3','nef','nrw','arw','srf','sr2','dng','orf','rw2','pef','srw','x3f','erf','mrw','3fr','kdc','dcr'];
+const HEIF_EXTS = ['heif','heic','hif','avif'];
+
+function handleFile(box, file, setter) {
+  setter(file);
+  const ext = file.name.split('.').pop().toLowerCase();
+  const isRaw = RAW_EXTS.includes(ext);
+  const isHeif = HEIF_EXTS.includes(ext);
+
+  if (isRaw || (isHeif && !file.type.startsWith('image/'))) {
+    // Browser can't preview RAW (or some HEIF) — show filename placeholder
+    const sizeKB = (file.size / 1024).toFixed(0);
+    const sizeMB = (file.size / (1024*1024)).toFixed(1);
+    const sizeStr = file.size > 1024*1024 ? sizeMB + ' MB' : sizeKB + ' KB';
+    box.innerHTML = `<div style="text-align:center;padding:1.5rem">
+      <div style="font-size:2rem;margin-bottom:0.5rem">📷</div>
+      <div style="font-weight:600;font-size:0.85rem;word-break:break-all">${file.name}</div>
+      <div style="color:var(--text2);font-size:0.75rem;margin-top:0.3rem">${ext.toUpperCase()} · ${sizeStr}</div>
+      <div style="color:var(--accent);font-size:0.72rem;margin-top:0.2rem">Will be decoded server-side</div>
+    </div>`;
+    box.classList.add('has-image');
+    checkReady();
+  } else {
+    // Standard browser-previewable image
+    const reader = new FileReader();
+    reader.onload = e => {
+      box.innerHTML = `<img src="${e.target.result}">`;
+      box.classList.add('has-image');
+      checkReady();
+    };
+    reader.readAsDataURL(file);
+  }
+}
+
+function checkReady() { document.getElementById('processBtn').disabled = !(refFile && tgtFile); }
+
+setupUpload('refBox', 'refInput', f => { refFile = f; });
+setupUpload('tgtBox', 'tgtInput', f => { tgtFile = f; });
+
+document.getElementById('toneSlider').oninput = e => document.getElementById('toneVal').textContent = e.target.value;
+document.getElementById('filmSlider').oninput = e => document.getElementById('filmVal').textContent = e.target.value;
+document.getElementById('grainSlider').oninput = e => document.getElementById('grainVal').textContent = e.target.value;
+
+document.getElementById('processBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('processBtn');
+  const status = document.getElementById('status');
+  btn.disabled = true;
+  status.innerHTML = '<span class="spinner"></span>Processing (may take a minute on CPU)...';
+
+  const form = new FormData();
+  form.append('reference', refFile);
+  form.append('target', tgtFile);
+  form.append('tone_strength', document.getElementById('toneSlider').value);
+  form.append('film_tone_strength', document.getElementById('filmSlider').value);
+  form.append('grain_mult', document.getElementById('grainSlider').value);
+
+  try {
+    const resp = await fetch('/api/process', { method: 'POST', body: form });
+    if (!resp.ok) { const err = await resp.json(); throw new Error(err.error || 'Server error'); }
+    const data = await resp.json();
+    showResults(data);
+    status.textContent = 'Done';
+  } catch (e) {
+    status.textContent = 'Error: ' + e.message;
+  } finally { btn.disabled = false; }
+});
+
+function showResults(data) {
+  const sec = document.getElementById('results');
+  sec.classList.add('visible');
+
+  document.getElementById('imgRef').src = URL.createObjectURL(refFile);
+  document.getElementById('imgOrig').src = URL.createObjectURL(tgtFile);
+  document.getElementById('imgFinal').src = 'data:image/jpeg;base64,' + data.final;
+  document.getElementById('imgGraded').src = 'data:image/jpeg;base64,' + data.graded;
+  document.getElementById('imgTone').src = 'data:image/jpeg;base64,' + data.tone;
+  document.getElementById('imgFilm').src = 'data:image/jpeg;base64,' + data.film;
+  document.getElementById('imgFinal2').src = 'data:image/jpeg;base64,' + data.final;
+
+  if (data.size) {
+    document.getElementById('sizeBadge').textContent = `${data.size[0]}×${data.size[1]}`;
+  }
+
+  const dlFinal = document.getElementById('dlFinal');
+  dlFinal.href = 'data:image/jpeg;base64,' + data.final;
+  dlFinal.download = 'deep_analog_final.jpg';
+
+  const blob = new Blob([data.cube_lut], { type: 'text/plain' });
+  const dlLut = document.getElementById('dlLut');
+  dlLut.href = URL.createObjectURL(blob);
+  dlLut.download = 'deep_analog_style.cube';
+
+  const tbody = document.querySelector('#paramsTable tbody');
+  tbody.innerHTML = '';
+  const p = data.params;
+  const rows = [
+    ['Grain sigma', p.grain_sigma],
+    ['Grain size', p.grain_size],
+    ['Luminance curve (a, b, c)', `${p.lum_a}, ${p.lum_b}, ${p.lum_c}`],
+    ['Halation threshold', p.h_threshold],
+    ['Halation radius', p.h_radius],
+    ['Halation intensity', p.h_intensity],
+    ['Halation color bias', p.h_color_bias.map(v => v.toFixed(4)).join(', ')],
+    ['LUT residual scale', p.residual_scale],
+    ['Ref black point', p.ref_black_point],
+    ['Ref white point', p.ref_white_point],
+    ['Ref contrast range', p.ref_contrast_range],
+  ];
+  rows.forEach(([k, v]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<th>${k}</th><td>${v}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  sec.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

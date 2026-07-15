@@ -1,0 +1,44 @@
+{
+  "ablation": {
+    "V3 only": {
+      "psnr_mean": 22.05,
+      "psnr_std": 3.71,
+      "ssim_mean": 0.9246,
+      "lpips_mean": 0.308
+    },
+    "V3+V4b": {
+      "psnr_mean": 21.82,
+      "psnr_std": 3.41,
+      "ssim_mean": 0.9228,
+      "lpips_mean": 0.4145
+    },
+    "V3+V4b+V5": {
+      "psnr_mean": 21.76,
+      "psnr_std": 3.43,
+      "ssim_mean": 0.9231,
+      "lpips_mean": 0.4156
+    },
+    "V6 (E2E)": {
+      "psnr_mean": 21.72,
+      "psnr_std": 3.43,
+      "ssim_mean": 0.9229,
+      "lpips_mean": 0.4161
+    },
+    "Naive baseline": {
+      "psnr_mean": 21.19,
+      "psnr_std": 3.05,
+      "ssim_mean": 0.9148,
+      "lpips_mean": 0.5167
+    }
+  },
+  "speed": {
+    "v3_ms": 12.2,
+    "v6_ms": 24.9,
+    "overhead_ms": 12.7,
+    "overhead_pct": 103.8
+  },
+  "config": {
+    "test_set_size": 350,
+    "v6_checkpoint_epoch": 19
+  }
+}

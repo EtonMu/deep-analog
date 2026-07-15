@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you discuss this software or research, please cite it using this metadata."
+title: "Deep Analog: AI Color Reconstruction and Film Look Extraction with Reference-Conditioned 3D LUTs"
+type: software
+authors:
+  - family-names: Mu
+    given-names: Yitong
+    alias: Eton Mu
+repository-code: "https://github.com/EtonMu/deep-analog"
+url: "https://huggingface.co/spaces/EtonMu/deep-analog"
+license: other
+version: 0.1.0
+date-released: 2026-07-15
+keywords:
+  - computer vision
+  - image enhancement
+  - film emulation
+  - color reconstruction
+  - color rebuild
+  - color extraction
+  - color transfer
+  - color grading
+  - cinematic color grading
+  - film look extraction
+  - reference color matching
+  - neural LUT generation
+  - 3D LUT
+  - differentiable rendering
+  - Swin Transformer
