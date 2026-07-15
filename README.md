@@ -10,7 +10,7 @@ Deep Analog is an AI color reconstruction and film-look extraction system. Given
 
 **[Try the interactive Hugging Face demo →](https://huggingface.co/spaces/EtonMu/deep-analog)**
 
-![Reference-based AI color extraction and color reconstruction](assets/figures/reference-color-transfer.png)
+![Reference-conditioned 3D LUT color extraction and reconstruction examples](assets/figures/fig4_qualitative_lut.png)
 
 ## What it does
 
@@ -25,7 +25,13 @@ Deep Analog is an AI color reconstruction and film-look extraction system. Given
 
 The network separates photometric reconstruction from optical rendering. `StyleLUTNet` extracts and rebuilds reference color as a 3D LUT, while `FilmAnalyzerNet` estimates physical parameters for tone response, grain, and halation.
 
-![Deep Analog neural network and rendering pipeline](assets/figures/network-architecture.png)
+![Deep Analog StyleLUTNet, FilmAnalyzerNet, and rendering architecture](assets/figures/fig_architecture_split.png)
+
+## Reference-conditioned workflow
+
+The processing sequence makes each intermediate stage inspectable: reference conditioning, StyleLUT grading, tone-curve matching, film-tone processing, grain synthesis, and halation rendering.
+
+![Deep Analog reference-conditioned processing stages](assets/figures/fig_workflow_stages.png)
 
 ## How it works
 
@@ -36,7 +42,11 @@ The network separates photometric reconstruction from optical rendering. `StyleL
 
 The separation keeps the color transform portable while reserving spatial effects for an image-domain renderer.
 
-![Deep Analog film grain synthesis and halation rendering](assets/figures/film-grain-halation.png)
+## Film-look reconstruction matrix
+
+Different reference scans produce distinct extracted 3D LUTs and visibly different color reconstructions when applied to the same input scenes.
+
+![Deep Analog film look and reference-conditioned LUT matrix](assets/figures/fig_film_matrix_lut.png)
 
 ## Selected results
 
