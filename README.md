@@ -9,7 +9,10 @@
 
 Deep Analog is an AI color reconstruction and film-look extraction system. Given a single reference film scan, it extracts the reference color characteristics, rebuilds the look as an exportable `.cube` 3D LUT, and applies differentiable tone mapping, film grain, and halation to a target photograph.
 
-**[Read the paper (arXiv:2608.14702) →](https://arxiv.org/abs/2608.14702)** &nbsp;·&nbsp; **[Try the interactive Hugging Face demo →](https://huggingface.co/spaces/EtonMu/deep-analog)**
+**[Try the interactive Hugging Face demo →](https://huggingface.co/spaces/EtonMu/deep-analog)**
+
+**[Read the paper (arXiv:2608.14702) →](https://arxiv.org/abs/2608.14702)** &nbsp;·&nbsp; 
+
 
 ![Reference-conditioned 3D LUT color extraction and reconstruction examples](assets/figures/fig4_qualitative_lut.png)
 
