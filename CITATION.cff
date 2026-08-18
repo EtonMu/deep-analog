@@ -1,16 +1,27 @@
 cff-version: 1.2.0
-message: "If you discuss this software or research, please cite it using this metadata."
+message: "If you use this work, please cite the paper (see preferred-citation below)."
 title: "Deep Analog: AI Color Reconstruction and Film Look Extraction with Reference-Conditioned 3D LUTs"
 type: software
 authors:
   - family-names: Mu
     given-names: Yitong
-    alias: Eton Mu
 repository-code: "https://github.com/EtonMu/deep-analog"
 url: "https://huggingface.co/spaces/EtonMu/deep-analog"
 license: other
 version: 0.1.0
 date-released: 2026-07-15
+preferred-citation:
+  type: article
+  title: "Deep Analog: Open-Set Film Emulation with Reference-Conditioned 3D LUTs"
+  authors:
+    - family-names: Mu
+      given-names: Yitong
+  year: 2026
+  url: "https://arxiv.org/abs/2608.14702"
+  identifiers:
+    - type: other
+      value: "arXiv:2608.14702"
+      description: "arXiv preprint"
 keywords:
   - computer vision
   - image enhancement

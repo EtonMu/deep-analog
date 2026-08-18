@@ -2,13 +2,14 @@
 
 ### Reference-based color extraction, color rebuild, cinematic color transfer, and neural 3D LUT generation
 
+[![arXiv](https://img.shields.io/badge/arXiv-2608.14702-b31b1b?logo=arxiv&logoColor=fff)](https://arxiv.org/abs/2608.14702)
 [![Live demo](https://img.shields.io/badge/Hugging%20Face-Live%20Demo-FFD21E?logo=huggingface&logoColor=000)](https://huggingface.co/spaces/EtonMu/deep-analog)
 ![Patent pending](https://img.shields.io/badge/USPTO-Patent%20Pending-1F4E79)
 ![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-lightgrey)
 
 Deep Analog is an AI color reconstruction and film-look extraction system. Given a single reference film scan, it extracts the reference color characteristics, rebuilds the look as an exportable `.cube` 3D LUT, and applies differentiable tone mapping, film grain, and halation to a target photograph.
 
-**[Try the interactive Hugging Face demo →](https://huggingface.co/spaces/EtonMu/deep-analog)**
+**[Read the paper (arXiv:2608.14702) →](https://arxiv.org/abs/2608.14702)** &nbsp;·&nbsp; **[Try the interactive Hugging Face demo →](https://huggingface.co/spaces/EtonMu/deep-analog)**
 
 ![Reference-conditioned 3D LUT color extraction and reconstruction examples](assets/figures/fig4_qualitative_lut.png)
 
@@ -104,8 +105,22 @@ Third-party packages, pretrained backbones, datasets, and cited research remain 
 
 ## Citation
 
-If you discuss the project in academic work, cite the repository metadata in [CITATION.cff](CITATION.cff).
+If you discuss this work in academic writing, please cite the paper:
+
+> Yitong Mu. *Deep Analog: Open-Set Film Emulation with Reference-Conditioned 3D LUTs.* arXiv:2608.14702, 2026.
+
+```bibtex
+@article{mu2026deepanalog,
+  title   = {Deep Analog: Open-Set Film Emulation with Reference-Conditioned 3D LUTs},
+  author  = {Mu, Yitong},
+  journal = {arXiv preprint arXiv:2608.14702},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2608.14702}
+}
+```
+
+Machine-readable metadata is also provided in [CITATION.cff](CITATION.cff).
 
 ## Author
 
-Eton (Yitong) Mu — MSCS Capstone Thesis, Rochester Institute of Technology.
+Yitong Mu — MSCS Capstone Thesis, Rochester Institute of Technology.
